@@ -21,12 +21,50 @@
 - `Avg_Daily_Usage_Hours` vs `Conflicts_Over_Social_Media` | method: `spearman` | p=0.0000 | effect=0.781 | confidence=high
 
 ## 3) Free-text Insights
-- No free-text insights available.
+### Column: `Free_Time_Activity`
+- Sampled answers: 110
+- Themes: none
+
+### Column: `Social_Media_Impact`
+- Sampled answers: 107
+- Theme: **Проблемы взаимодействия в соцсетях** (negative) - Некоторые пользователи сталкиваются с конфликтами и негативом в соцсетях.
+  - Quote: &quot;В Snapchat общаюсь с друзьями, иногда ссоримся из-за переписок&quot;
+  - Quote: &quot;В TikTok танцую и выкладываю, это весело, но иногда парень ругает&quot;
+- Theme: **Положительное влияние соцсетей на образование и развитие** (positive) - Многие респонденты используют социальные сети для самообразования и развития творческих способностей.
+  - Quote: &quot;YouTube помогает в учебе, на другие соцсети времени почти нет&quot;
+  - Quote: &quot;Instagram помогает следить за модой, но иногда вызывает зависть к чужой жизни&quot;
+- Theme: **Пользовательские впечатления от социальных сетей** (mixed) - Социальные сети оказывают различное влияние на пользователей, от положительного до негативного.
+  - Quote: &quot;Соцсети помогают мне оставаться на связи с друзьями, но иногда отвлекают от учебы&quot;
+  - Quote: &quot;Инстаграм вдохновляет меня на творчество, но из-за него я поздно ложусь спать&quot;
+- Theme: **Использование соцсетей для профессиональной деятельности** (positive) - Респонденты активно используют соцсети для профессионального продвижения и нетворкинга.
+  - Quote: &quot;LinkedIn использую для нетворкинга, это помогает карьере&quot;
+  - Quote: &quot;LinkedIn использую для поиска работы, в остальных соцсетях не сижу&quot;
+- Theme: **Отрицательное влияние соцсетей на учебу и сон** (negative) - Некоторые респонденты отмечают негативное воздействие соцсетей на учебу и качество сна.
+  - Quote: &quot;Соцсети занимают почти всё свободное время, из-за них не высыпаюсь и учеба страдает&quot;
+  - Quote: &quot;Snapchat отвлекает от учебы, но помогает общаться с друзьями&quot;
+- Numeric link: `Проблемы взаимодействия в соцсетях` -&gt; `Student_ID` (delta_mean=-44.9474)
+- Numeric link: `Положительное влияние соцсетей на образование и развитие` -&gt; `Student_ID` (delta_mean=-29.8298)
+- Numeric link: `Положительное влияние соцсетей на образование и развитие` -&gt; `Age` (delta_mean=-1.4456)
+
 ## 4) Conclusions
 - Tested hypotheses: **66**
 - Significant hypotheses: **54**
-- Text columns analyzed: **0**
-- Final conclusion: Найдено 54 значимых количественных паттернов и 0 качественных текстовых наблюдений; результаты можно использовать как основу для практических управленческих гипотез.
+- Text columns analyzed: **2**
+- Final conclusion: Найдено 54 значимых количественных паттернов и 1 качественных текстовых наблюдений; результаты можно использовать как основу для практических управленческих гипотез.
+- LLM conclusion from quantitative findings: The dataset reveals significant associations between various variables and academic performance. Specifically:
+
+1. **Addicted_Score** has a strong negative correlation with academic performance (-3.921), indicating that higher addiction scores are associated with lower academic outcomes.
+2. **Mental_Health_Score**, conversely, shows a positive relationship (+3.684) with academic performance, suggesting better mental health correlates with improved academic success.
+3. **Conflicts_Over_Social_Media** also negatively impacts academic performance (-3.340), highlighting the detrimental effects of social media conflicts on academic achievement.
+4. **Sleep_Hours_Per_Night** positively influences academic performance (2.351), underscoring the importance of adequate sleep for students&#x27; academic success.
+5. **Avg_Daily_Usage_Hours** negatively affects academic performance (-2.155), implying excessive daily usage of devices is linked to poorer academic outcomes.
+6. **Age** slightly but significantly contributes to academic performance (1.112), likely reflecting developmental stages or maturity levels affecting learning capabilities.
+
+Additionally, correlations among variables show:
+- Higher **Addicted_Score** is strongly correlated with increased **Avg_Daily_Usage_Hours** (0.821).
+- There is a moderate inverse relationship between **Mental_Health_Score** and both **Addicted_Score** (-0.891) and **Conflicts_Over_Social_Media** (-0.883).
+
+These findings suggest that improving mental health, reducing social media conflicts, optimizing sleep patterns, and limiting device usage can potentially enhance academic performance. However, these relationships should be interpreted cautiously due to potential confounding factors not accounted for in this analysis.
 
 ## 5) Risk Flags
 - [low] no_major_risks_detected: No major data-quality risk flags.

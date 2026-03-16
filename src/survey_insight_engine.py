@@ -4,6 +4,7 @@ import json
 import logging
 import re
 import time
+import uuid
 from html import escape
 from itertools import combinations
 from math import sqrt
@@ -13,6 +14,7 @@ from typing import Any
 
 import pandas as pd
 import requests
+import urllib3
 try:
     from scipy import stats as scipy_stats
 except ImportError:  # pragma: no cover - environment dependent
@@ -30,9 +32,12 @@ class SurveyInsightConfig:
     alpha: float = 0.05
     report_path: str = "output/report.md"
     gigachat_api_url: str = "https://gigachat.devices.sberbank.ru/api/v1/chat/completions"
+    gigachat_auth_url: str = "https://ngw.devices.sberbank.ru:9443/api/v2/oauth"
+    gigachat_scope: str = "GIGACHAT_API_PERS"
     gigachat_model: str = "GigaChat"
     gigachat_timeout_sec: int = 60
     gigachat_max_retries: int = 3
+    gigachat_verify_ssl: bool = True
     verbose: bool = True
 
     def validate(self) -> None:
@@ -57,6 +62,8 @@ class SurveyInsightEngine:
         self.config.validate()
         self._load_meta: dict[str, Any] = {}
         self._artifact_paths: dict[str, str] = {}
+        self._gigachat_access_token: str | None = None
+        self._gigachat_token_expires_at: float = 0.0
         self.logger = logging.getLogger(self.__class__.__name__)
         self.logger.setLevel(logging.INFO)
         if not self.logger.handlers:
@@ -64,6 +71,8 @@ class SurveyInsightEngine:
             handler.setFormatter(logging.Formatter("%(asctime)s | %(levelname)s | %(message)s"))
             self.logger.addHandler(handler)
         self.logger.propagate = False
+        if not self.config.gigachat_verify_ssl:
+            urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
     def run(self, data_path: str) -> dict[str, Any]:
         """
@@ -332,6 +341,7 @@ class SurveyInsightEngine:
         )
         top_hypotheses = significant[:12]
         interpreted_hypotheses = [self._interpret_hypothesis(h) for h in top_hypotheses]
+        llm_quantitative_conclusion = self._build_llm_quantitative_conclusion(top_hypotheses)
 
         text_findings = self._summarize_text_insights(text_insights)
         risk_flags = self._build_risk_flags(profile, tested_hypotheses, text_insights)
@@ -352,6 +362,7 @@ class SurveyInsightEngine:
             },
             "confidence_distribution": confidence_counts,
             "key_findings": interpreted_hypotheses,
+            "llm_quantitative_conclusion": llm_quantitative_conclusion,
             "text_findings": text_findings,
             "risk_flags": risk_flags,
             "final_conclusion": self._build_final_conclusion(significant, text_findings, risk_flags),
@@ -746,6 +757,36 @@ class SurveyInsightEngine:
             return {"themes": [], "notes": ["Model output is not valid JSON."]}
         return parsed
 
+    def _build_llm_quantitative_conclusion(self, top_hypotheses: list[dict[str, Any]]) -> str:
+        if not top_hypotheses:
+            return "No statistically significant quantitative findings to summarize."
+        if not self.config.gigachat_api_key.strip():
+            return "GigaChat API key is not configured; LLM quantitative conclusion skipped."
+
+        findings_lines: list[str] = []
+        for item in top_hypotheses[:10]:
+            x_col = item.get("columns", {}).get("x", "")
+            y_col = item.get("columns", {}).get("y", "")
+            p_value = item.get("p_value")
+            effect = item.get("effect_size")
+            p_text = "n/a" if p_value is None else f"{float(p_value):.4f}"
+            effect_text = "n/a" if effect is None else f"{float(effect):.3f}"
+            findings_lines.append(
+                f"- {x_col} vs {y_col}; method={item.get('method')}; p={p_text}; effect={effect_text}; confidence={item.get('confidence')}"
+            )
+
+        prompt = (
+            "Quantitative findings from dataset analysis:\n"
+            + "\n".join(findings_lines)
+            + "\n\nPlease provide a concise free-text conclusion (4-7 sentences). "
+            "Focus only on the listed statistics, avoid causal claims, and mention uncertainty where needed."
+        )
+        system_prompt = (
+            "you have some statistical results from dataset analisys, "
+            "please make conclusions about the dataset in free text format"
+        )
+        return self._call_gigachat(prompt, system_prompt=system_prompt).strip()
+
     def _build_gigachat_prompt(self, column_name: str, texts: list[str]) -> str:
         joined_texts = "\n".join([f"- {item}" for item in texts])
         return (
@@ -772,14 +813,25 @@ class SurveyInsightEngine:
             f"Тексты:\n{joined_texts}"
         )
 
-    def _call_gigachat(self, prompt: str) -> str:
+    def _call_gigachat(self, prompt: str, system_prompt: str | None = None) -> str:
+        access_token = self._get_gigachat_access_token()
+        if not access_token:
+            return json.dumps(
+                {"themes": [], "notes": ["GigaChat auth failed: access token not available."]},
+                ensure_ascii=False,
+            )
+
+        messages: list[dict[str, str]] = []
+        if system_prompt:
+            messages.append({"role": "system", "content": system_prompt})
+        messages.append({"role": "user", "content": prompt})
         payload = {
             "model": self.config.gigachat_model,
             "temperature": 0,
-            "messages": [{"role": "user", "content": prompt}],
+            "messages": messages,
         }
         headers = {
-            "Authorization": f"Bearer {self.config.gigachat_api_key}",
+            "Authorization": f"Bearer {access_token}",
             "Content-Type": "application/json",
         }
 
@@ -791,6 +843,7 @@ class SurveyInsightEngine:
                     headers=headers,
                     json=payload,
                     timeout=self.config.gigachat_timeout_sec,
+                    verify=self.config.gigachat_verify_ssl,
                 )
                 if response.status_code >= 400:
                     last_error = f"HTTP {response.status_code}: {response.text[:300]}"
@@ -815,6 +868,66 @@ class SurveyInsightEngine:
                 time.sleep(min(2 * attempt, 6))
 
         return json.dumps({"themes": [], "notes": [f"GigaChat call failed: {last_error}"]}, ensure_ascii=False)
+
+    def _get_gigachat_access_token(self) -> str | None:
+        api_key = self.config.gigachat_api_key.strip()
+        if not api_key:
+            return None
+
+        # Allow passing already-issued bearer token.
+        if api_key.lower().startswith("bearer "):
+            return api_key.split(" ", 1)[1].strip()
+
+        now = time.time()
+        if self._gigachat_access_token and now < (self._gigachat_token_expires_at - 60):
+            return self._gigachat_access_token
+
+        headers = {
+            "Authorization": f"Basic {api_key}",
+            "RqUID": str(uuid.uuid4()),
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Accept": "application/json",
+        }
+        data = {"scope": self.config.gigachat_scope}
+
+        last_error = "Unknown auth error."
+        for attempt in range(1, self.config.gigachat_max_retries + 1):
+            try:
+                response = requests.post(
+                    self.config.gigachat_auth_url,
+                    headers=headers,
+                    data=data,
+                    timeout=self.config.gigachat_timeout_sec,
+                    verify=self.config.gigachat_verify_ssl,
+                )
+                if response.status_code >= 400:
+                    last_error = f"HTTP {response.status_code}: {response.text[:300]}"
+                    time.sleep(min(2 * attempt, 6))
+                    continue
+
+                payload = response.json()
+                token = str(payload.get("access_token", "")).strip()
+                expires_at_ms = payload.get("expires_at")
+                if not token:
+                    last_error = "No access_token in auth response."
+                    time.sleep(min(2 * attempt, 6))
+                    continue
+
+                self._gigachat_access_token = token
+                if isinstance(expires_at_ms, (int, float)):
+                    self._gigachat_token_expires_at = float(expires_at_ms) / 1000.0
+                else:
+                    self._gigachat_token_expires_at = now + 1800
+                return token
+            except requests.RequestException as exc:
+                last_error = str(exc)
+                time.sleep(min(2 * attempt, 6))
+            except (TypeError, ValueError, KeyError) as exc:
+                last_error = f"Malformed auth response: {exc}"
+                time.sleep(min(2 * attempt, 6))
+
+        self._log(f"GigaChat auth failed: {last_error}")
+        return None
 
     def _safe_parse_json(self, raw_text: str) -> dict[str, Any] | None:
         try:
@@ -1162,6 +1275,10 @@ class SurveyInsightEngine:
             f"- Text columns analyzed: **{conclusions.get('summary', {}).get('text_columns_analyzed', 0)}**"
         )
         lines.append(f"- Final conclusion: {conclusions.get('final_conclusion', '')}")
+        lines.append(
+            f"- LLM conclusion from quantitative findings: "
+            f"{conclusions.get('llm_quantitative_conclusion', '')}"
+        )
         lines.append("")
         lines.append("## 5) Risk Flags")
         for risk in conclusions.get("risk_flags", []):

@@ -1517,19 +1517,254 @@
     }
   ],
   "text_insights": {
-    "columns_analyzed": 0,
-    "themes_total": 0,
-    "processed_columns": [],
-    "notes": [
-      "GigaChat API key is not configured; text analysis skipped."
-    ]
+    "columns_analyzed": 2,
+    "themes_total": 5,
+    "processed_columns": [
+      {
+        "column": "Free_Time_Activity",
+        "sampled_text_count": 110,
+        "themes": [],
+        "theme_numeric_links": [],
+        "notes": [
+          "Model output is not valid JSON."
+        ]
+      },
+      {
+        "column": "Social_Media_Impact",
+        "sampled_text_count": 107,
+        "themes": [
+          {
+            "theme_id": "theme_5",
+            "theme_name": "Проблемы взаимодействия в соцсетях",
+            "summary": "Некоторые пользователи сталкиваются с конфликтами и негативом в соцсетях.",
+            "sentiment": "negative",
+            "keywords": [
+              "конфликты",
+              "негатив",
+              "ссоры",
+              "хейт"
+            ],
+            "quotes": [
+              "В Snapchat общаюсь с друзьями, иногда ссоримся из-за переписок",
+              "В TikTok танцую и выкладываю, это весело, но иногда парень ругает"
+            ],
+            "evidence_hits": 10
+          },
+          {
+            "theme_id": "theme_3",
+            "theme_name": "Положительное влияние соцсетей на образование и развитие",
+            "summary": "Многие респонденты используют социальные сети для самообразования и развития творческих способностей.",
+            "sentiment": "positive",
+            "keywords": [
+              "вдохновение",
+              "идеи"
+            ],
+            "quotes": [
+              "YouTube помогает в учебе, на другие соцсети времени почти нет",
+              "Instagram помогает следить за модой, но иногда вызывает зависть к чужой жизни"
+            ],
+            "evidence_hits": 9
+          },
+          {
+            "theme_id": "theme_1",
+            "theme_name": "Пользовательские впечатления от социальных сетей",
+            "summary": "Социальные сети оказывают различное влияние на пользователей, от положительного до негативного.",
+            "sentiment": "mixed",
+            "keywords": [
+              "вдохновение"
+            ],
+            "quotes": [
+              "Соцсети помогают мне оставаться на связи с друзьями, но иногда отвлекают от учебы",
+              "Инстаграм вдохновляет меня на творчество, но из-за него я поздно ложусь спать",
+              "LinkedIn использую для нетворкинга, это помогает карьере"
+            ],
+            "evidence_hits": 4
+          },
+          {
+            "theme_id": "theme_4",
+            "theme_name": "Использование соцсетей для профессиональной деятельности",
+            "summary": "Респонденты активно используют соцсети для профессионального продвижения и нетворкинга.",
+            "sentiment": "positive",
+            "keywords": [
+              "нетворкинг"
+            ],
+            "quotes": [
+              "LinkedIn использую для нетворкинга, это помогает карьере",
+              "LinkedIn использую для поиска работы, в остальных соцсетях не сижу",
+              "В Instagram выкладываю свои концерты, это помогает продвижению"
+            ],
+            "evidence_hits": 3
+          },
+          {
+            "theme_id": "theme_2",
+            "theme_name": "Отрицательное влияние соцсетей на учебу и сон",
+            "summary": "Некоторые респонденты отмечают негативное воздействие соцсетей на учебу и качество сна.",
+            "sentiment": "negative",
+            "keywords": [],
+            "quotes": [
+              "Соцсети занимают почти всё свободное время, из-за них не высыпаюсь и учеба страдает",
+              "Snapchat отвлекает от учебы, но помогает общаться с друзьями"
+            ],
+            "evidence_hits": 2
+          }
+        ],
+        "theme_numeric_links": [
+          {
+            "theme_id": "theme_5",
+            "theme_name": "Проблемы взаимодействия в соцсетях",
+            "numeric_column": "Student_ID",
+            "mean_with_theme": 57.8,
+            "mean_without_theme": 102.7474,
+            "delta_mean": -44.9474,
+            "n_with_theme": 10,
+            "n_without_theme": 190
+          },
+          {
+            "theme_id": "theme_3",
+            "theme_name": "Положительное влияние соцсетей на образование и развитие",
+            "numeric_column": "Student_ID",
+            "mean_with_theme": 71.7143,
+            "mean_without_theme": 101.544,
+            "delta_mean": -29.8298,
+            "n_with_theme": 7,
+            "n_without_theme": 193
+          },
+          {
+            "theme_id": "theme_3",
+            "theme_name": "Положительное влияние соцсетей на образование и развитие",
+            "numeric_column": "Age",
+            "mean_with_theme": 19.0,
+            "mean_without_theme": 20.4456,
+            "delta_mean": -1.4456,
+            "n_with_theme": 7,
+            "n_without_theme": 193
+          },
+          {
+            "theme_id": "theme_3",
+            "theme_name": "Положительное влияние соцсетей на образование и развитие",
+            "numeric_column": "Addicted_Score",
+            "mean_with_theme": 7.5714,
+            "mean_without_theme": 6.5389,
+            "delta_mean": 1.0326,
+            "n_with_theme": 7,
+            "n_without_theme": 193
+          },
+          {
+            "theme_id": "theme_5",
+            "theme_name": "Проблемы взаимодействия в соцсетях",
+            "numeric_column": "Addicted_Score",
+            "mean_with_theme": 7.5,
+            "mean_without_theme": 6.5263,
+            "delta_mean": 0.9737,
+            "n_with_theme": 10,
+            "n_without_theme": 190
+          },
+          {
+            "theme_id": "theme_5",
+            "theme_name": "Проблемы взаимодействия в соцсетях",
+            "numeric_column": "Sleep_Hours_Per_Night",
+            "mean_with_theme": 5.6,
+            "mean_without_theme": 6.41,
+            "delta_mean": -0.81,
+            "n_with_theme": 10,
+            "n_without_theme": 190
+          },
+          {
+            "theme_id": "theme_3",
+            "theme_name": "Положительное влияние соцсетей на образование и развитие",
+            "numeric_column": "Mental_Health_Score",
+            "mean_with_theme": 5.4286,
+            "mean_without_theme": 6.2021,
+            "delta_mean": -0.7735,
+            "n_with_theme": 7,
+            "n_without_theme": 193
+          },
+          {
+            "theme_id": "theme_3",
+            "theme_name": "Положительное влияние соцсетей на образование и развитие",
+            "numeric_column": "Avg_Daily_Usage_Hours",
+            "mean_with_theme": 5.3286,
+            "mean_without_theme": 4.5637,
+            "delta_mean": 0.7648,
+            "n_with_theme": 7,
+            "n_without_theme": 193
+          },
+          {
+            "theme_id": "theme_3",
+            "theme_name": "Положительное влияние соцсетей на образование и развитие",
+            "numeric_column": "Sleep_Hours_Per_Night",
+            "mean_with_theme": 5.6429,
+            "mean_without_theme": 6.3959,
+            "delta_mean": -0.753,
+            "n_with_theme": 7,
+            "n_without_theme": 193
+          },
+          {
+            "theme_id": "theme_5",
+            "theme_name": "Проблемы взаимодействия в соцсетях",
+            "numeric_column": "Age",
+            "mean_with_theme": 19.7,
+            "mean_without_theme": 20.4316,
+            "delta_mean": -0.7316,
+            "n_with_theme": 10,
+            "n_without_theme": 190
+          },
+          {
+            "theme_id": "theme_5",
+            "theme_name": "Проблемы взаимодействия в соцсетях",
+            "numeric_column": "Conflicts_Over_Social_Media",
+            "mean_with_theme": 3.4,
+            "mean_without_theme": 2.7368,
+            "delta_mean": 0.6632,
+            "n_with_theme": 10,
+            "n_without_theme": 190
+          },
+          {
+            "theme_id": "theme_5",
+            "theme_name": "Проблемы взаимодействия в соцсетях",
+            "numeric_column": "Mental_Health_Score",
+            "mean_with_theme": 5.6,
+            "mean_without_theme": 6.2053,
+            "delta_mean": -0.6053,
+            "n_with_theme": 10,
+            "n_without_theme": 190
+          },
+          {
+            "theme_id": "theme_5",
+            "theme_name": "Проблемы взаимодействия в соцсетях",
+            "numeric_column": "Avg_Daily_Usage_Hours",
+            "mean_with_theme": 5.12,
+            "mean_without_theme": 4.5626,
+            "delta_mean": 0.5574,
+            "n_with_theme": 10,
+            "n_without_theme": 190
+          },
+          {
+            "theme_id": "theme_3",
+            "theme_name": "Положительное влияние соцсетей на образование и развитие",
+            "numeric_column": "Conflicts_Over_Social_Media",
+            "mean_with_theme": 3.2857,
+            "mean_without_theme": 2.7513,
+            "delta_mean": 0.5344,
+            "n_with_theme": 7,
+            "n_without_theme": 193
+          }
+        ],
+        "notes": []
+      }
+    ],
+    "model_meta": {
+      "provider": "gigachat",
+      "model": "GigaChat",
+      "api_url": "https://gigachat.devices.sberbank.ru/api/v1/chat/completions"
+    }
   },
   "conclusions": {
     "summary": {
       "tested_hypotheses_total": 66,
       "significant_hypotheses_total": 54,
-      "text_columns_analyzed": 0,
-      "themes_total": 0
+      "text_columns_analyzed": 2,
+      "themes_total": 5
     },
     "confidence_distribution": {
       "high": 37,
@@ -1622,7 +1857,26 @@
         "risk_flags": []
       }
     ],
-    "text_findings": [],
+    "llm_quantitative_conclusion": "The dataset reveals significant associations between various variables and academic performance. Specifically:\n\n1. **Addicted_Score** has a strong negative correlation with academic performance (-3.921), indicating that higher addiction scores are associated with lower academic outcomes.\n2. **Mental_Health_Score**, conversely, shows a positive relationship (+3.684) with academic performance, suggesting better mental health correlates with improved academic success.\n3. **Conflicts_Over_Social_Media** also negatively impacts academic performance (-3.340), highlighting the detrimental effects of social media conflicts on academic achievement.\n4. **Sleep_Hours_Per_Night** positively influences academic performance (2.351), underscoring the importance of adequate sleep for students' academic success.\n5. **Avg_Daily_Usage_Hours** negatively affects academic performance (-2.155), implying excessive daily usage of devices is linked to poorer academic outcomes.\n6. **Age** slightly but significantly contributes to academic performance (1.112), likely reflecting developmental stages or maturity levels affecting learning capabilities.\n\nAdditionally, correlations among variables show:\n- Higher **Addicted_Score** is strongly correlated with increased **Avg_Daily_Usage_Hours** (0.821).\n- There is a moderate inverse relationship between **Mental_Health_Score** and both **Addicted_Score** (-0.891) and **Conflicts_Over_Social_Media** (-0.883).\n\nThese findings suggest that improving mental health, reducing social media conflicts, optimizing sleep patterns, and limiting device usage can potentially enhance academic performance. However, these relationships should be interpreted cautiously due to potential confounding factors not accounted for in this analysis.",
+    "text_findings": [
+      {
+        "column": "Social_Media_Impact",
+        "main_theme": "Проблемы взаимодействия в соцсетях",
+        "main_sentiment": "negative",
+        "theme_count": 5,
+        "strongest_numeric_link": {
+          "theme_id": "theme_5",
+          "theme_name": "Проблемы взаимодействия в соцсетях",
+          "numeric_column": "Student_ID",
+          "mean_with_theme": 57.8,
+          "mean_without_theme": 102.7474,
+          "delta_mean": -44.9474,
+          "n_with_theme": 10,
+          "n_without_theme": 190
+        },
+        "notes": []
+      }
+    ],
     "risk_flags": [
       {
         "severity": "low",
@@ -1630,6 +1884,6 @@
         "details": "No major data-quality risk flags."
       }
     ],
-    "final_conclusion": "Найдено 54 значимых количественных паттернов и 0 качественных текстовых наблюдений; результаты можно использовать как основу для практических управленческих гипотез."
+    "final_conclusion": "Найдено 54 значимых количественных паттернов и 1 качественных текстовых наблюдений; результаты можно использовать как основу для практических управленческих гипотез."
   }
 }
