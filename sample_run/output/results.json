@@ -1,0 +1,1635 @@
+{
+  "profile": {
+    "shape": {
+      "rows": 200,
+      "columns": 15
+    },
+    "source_meta": {
+      "source_type": "csv",
+      "encoding": "utf-8"
+    },
+    "column_groups": {
+      "numeric": [
+        "Student_ID",
+        "Age",
+        "Avg_Daily_Usage_Hours",
+        "Sleep_Hours_Per_Night",
+        "Mental_Health_Score",
+        "Conflicts_Over_Social_Media",
+        "Addicted_Score"
+      ],
+      "categorical": [
+        "Gender",
+        "Academic_Level",
+        "Country",
+        "Most_Used_Platform",
+        "Affects_Academic_Performance",
+        "Relationship_Status"
+      ],
+      "free_text": [
+        "Free_Time_Activity",
+        "Social_Media_Impact"
+      ]
+    },
+    "quality_checks": {
+      "duplicate_rows": 0,
+      "high_missing_columns": [],
+      "low_variance_columns": [],
+      "high_missing_threshold": 0.4
+    },
+    "missing_pct_total": 0.0,
+    "missing_pct_by_col": {
+      "Student_ID": 0.0,
+      "Age": 0.0,
+      "Gender": 0.0,
+      "Academic_Level": 0.0,
+      "Country": 0.0,
+      "Avg_Daily_Usage_Hours": 0.0,
+      "Most_Used_Platform": 0.0,
+      "Affects_Academic_Performance": 0.0,
+      "Sleep_Hours_Per_Night": 0.0,
+      "Mental_Health_Score": 0.0,
+      "Relationship_Status": 0.0,
+      "Conflicts_Over_Social_Media": 0.0,
+      "Addicted_Score": 0.0,
+      "Free_Time_Activity": 0.0,
+      "Social_Media_Impact": 0.0
+    },
+    "top_columns_by_missing_pct": [
+      [
+        "Student_ID",
+        0.0
+      ],
+      [
+        "Age",
+        0.0
+      ],
+      [
+        "Gender",
+        0.0
+      ],
+      [
+        "Academic_Level",
+        0.0
+      ],
+      [
+        "Country",
+        0.0
+      ],
+      [
+        "Avg_Daily_Usage_Hours",
+        0.0
+      ],
+      [
+        "Most_Used_Platform",
+        0.0
+      ],
+      [
+        "Affects_Academic_Performance",
+        0.0
+      ],
+      [
+        "Sleep_Hours_Per_Night",
+        0.0
+      ],
+      [
+        "Mental_Health_Score",
+        0.0
+      ]
+    ],
+    "top_columns_by_non_null_count": [
+      {
+        "column": "Student_ID",
+        "non_null_count": 200
+      },
+      {
+        "column": "Age",
+        "non_null_count": 200
+      },
+      {
+        "column": "Gender",
+        "non_null_count": 200
+      },
+      {
+        "column": "Academic_Level",
+        "non_null_count": 200
+      },
+      {
+        "column": "Country",
+        "non_null_count": 200
+      },
+      {
+        "column": "Avg_Daily_Usage_Hours",
+        "non_null_count": 200
+      },
+      {
+        "column": "Most_Used_Platform",
+        "non_null_count": 200
+      },
+      {
+        "column": "Affects_Academic_Performance",
+        "non_null_count": 200
+      },
+      {
+        "column": "Sleep_Hours_Per_Night",
+        "non_null_count": 200
+      },
+      {
+        "column": "Mental_Health_Score",
+        "non_null_count": 200
+      }
+    ]
+  },
+  "hypotheses": [
+    {
+      "hypothesis_id": "numeric_numeric:Student_ID::Age",
+      "hypothesis_text": "Есть ли связь между 'Student_ID' и 'Age'?",
+      "pair_type": "numeric_numeric",
+      "columns": {
+        "x": "Student_ID",
+        "y": "Age"
+      },
+      "method": "spearman",
+      "sample_size": 200,
+      "p_value": 0.2847716951813034,
+      "effect_size": 0.0760034255659104,
+      "effect_strength": "negligible",
+      "is_significant": false,
+      "priority_score": 0.8,
+      "relevance_tags": [],
+      "caveats": [],
+      "confidence": "low"
+    },
+    {
+      "hypothesis_id": "numeric_numeric:Student_ID::Avg_Daily_Usage_Hours",
+      "hypothesis_text": "Есть ли связь между 'Student_ID' и 'Avg_Daily_Usage_Hours'?",
+      "pair_type": "numeric_numeric",
+      "columns": {
+        "x": "Student_ID",
+        "y": "Avg_Daily_Usage_Hours"
+      },
+      "method": "spearman",
+      "sample_size": 200,
+      "p_value": 0.0573352503358079,
+      "effect_size": 0.13463438544341805,
+      "effect_strength": "small",
+      "is_significant": false,
+      "priority_score": 0.8,
+      "relevance_tags": [],
+      "caveats": [],
+      "confidence": "low"
+    },
+    {
+      "hypothesis_id": "numeric_numeric:Student_ID::Sleep_Hours_Per_Night",
+      "hypothesis_text": "Есть ли связь между 'Student_ID' и 'Sleep_Hours_Per_Night'?",
+      "pair_type": "numeric_numeric",
+      "columns": {
+        "x": "Student_ID",
+        "y": "Sleep_Hours_Per_Night"
+      },
+      "method": "spearman",
+      "sample_size": 200,
+      "p_value": 0.009216281541058698,
+      "effect_size": 0.18370710381154184,
+      "effect_strength": "small",
+      "is_significant": true,
+      "priority_score": 0.8,
+      "relevance_tags": [],
+      "caveats": [],
+      "confidence": "medium"
+    },
+    {
+      "hypothesis_id": "numeric_numeric:Student_ID::Mental_Health_Score",
+      "hypothesis_text": "Есть ли связь между 'Student_ID' и 'Mental_Health_Score'?",
+      "pair_type": "numeric_numeric",
+      "columns": {
+        "x": "Student_ID",
+        "y": "Mental_Health_Score"
+      },
+      "method": "spearman",
+      "sample_size": 200,
+      "p_value": 0.22881956599120007,
+      "effect_size": -0.085473533669061,
+      "effect_strength": "negligible",
+      "is_significant": false,
+      "priority_score": 0.8,
+      "relevance_tags": [],
+      "caveats": [],
+      "confidence": "low"
+    },
+    {
+      "hypothesis_id": "numeric_numeric:Student_ID::Conflicts_Over_Social_Media",
+      "hypothesis_text": "Есть ли связь между 'Student_ID' и 'Conflicts_Over_Social_Media'?",
+      "pair_type": "numeric_numeric",
+      "columns": {
+        "x": "Student_ID",
+        "y": "Conflicts_Over_Social_Media"
+      },
+      "method": "spearman",
+      "sample_size": 200,
+      "p_value": 0.010115293152791964,
+      "effect_size": 0.1814830132348754,
+      "effect_strength": "small",
+      "is_significant": true,
+      "priority_score": 0.8,
+      "relevance_tags": [],
+      "caveats": [],
+      "confidence": "medium"
+    },
+    {
+      "hypothesis_id": "numeric_numeric:Student_ID::Addicted_Score",
+      "hypothesis_text": "Есть ли связь между 'Student_ID' и 'Addicted_Score'?",
+      "pair_type": "numeric_numeric",
+      "columns": {
+        "x": "Student_ID",
+        "y": "Addicted_Score"
+      },
+      "method": "spearman",
+      "sample_size": 200,
+      "p_value": 0.27585177614431394,
+      "effect_size": 0.0774219575552729,
+      "effect_strength": "negligible",
+      "is_significant": false,
+      "priority_score": 0.8,
+      "relevance_tags": [],
+      "caveats": [],
+      "confidence": "low"
+    },
+    {
+      "hypothesis_id": "numeric_numeric:Age::Avg_Daily_Usage_Hours",
+      "hypothesis_text": "Есть ли связь между 'Age' и 'Avg_Daily_Usage_Hours'?",
+      "pair_type": "numeric_numeric",
+      "columns": {
+        "x": "Age",
+        "y": "Avg_Daily_Usage_Hours"
+      },
+      "method": "spearman",
+      "sample_size": 200,
+      "p_value": 4.364999450872632e-18,
+      "effect_size": -0.5625474087484938,
+      "effect_strength": "strong",
+      "is_significant": true,
+      "priority_score": 0.8,
+      "relevance_tags": [],
+      "caveats": [],
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_numeric:Age::Sleep_Hours_Per_Night",
+      "hypothesis_text": "Есть ли связь между 'Age' и 'Sleep_Hours_Per_Night'?",
+      "pair_type": "numeric_numeric",
+      "columns": {
+        "x": "Age",
+        "y": "Sleep_Hours_Per_Night"
+      },
+      "method": "spearman",
+      "sample_size": 200,
+      "p_value": 6.249863487838593e-11,
+      "effect_size": 0.44111824620020296,
+      "effect_strength": "moderate",
+      "is_significant": true,
+      "priority_score": 0.8,
+      "relevance_tags": [],
+      "caveats": [],
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_numeric:Age::Mental_Health_Score",
+      "hypothesis_text": "Есть ли связь между 'Age' и 'Mental_Health_Score'?",
+      "pair_type": "numeric_numeric",
+      "columns": {
+        "x": "Age",
+        "y": "Mental_Health_Score"
+      },
+      "method": "spearman",
+      "sample_size": 200,
+      "p_value": 7.045251822529778e-15,
+      "effect_size": 0.5139638526568235,
+      "effect_strength": "strong",
+      "is_significant": true,
+      "priority_score": 0.8,
+      "relevance_tags": [],
+      "caveats": [],
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_numeric:Age::Conflicts_Over_Social_Media",
+      "hypothesis_text": "Есть ли связь между 'Age' и 'Conflicts_Over_Social_Media'?",
+      "pair_type": "numeric_numeric",
+      "columns": {
+        "x": "Age",
+        "y": "Conflicts_Over_Social_Media"
+      },
+      "method": "spearman",
+      "sample_size": 200,
+      "p_value": 1.9403382223210003e-14,
+      "effect_size": -0.5066496575699633,
+      "effect_strength": "strong",
+      "is_significant": true,
+      "priority_score": 0.8,
+      "relevance_tags": [],
+      "caveats": [],
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_numeric:Age::Addicted_Score",
+      "hypothesis_text": "Есть ли связь между 'Age' и 'Addicted_Score'?",
+      "pair_type": "numeric_numeric",
+      "columns": {
+        "x": "Age",
+        "y": "Addicted_Score"
+      },
+      "method": "spearman",
+      "sample_size": 200,
+      "p_value": 1.181049592636964e-15,
+      "effect_size": -0.5264458405946371,
+      "effect_strength": "strong",
+      "is_significant": true,
+      "priority_score": 0.8,
+      "relevance_tags": [],
+      "caveats": [],
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_numeric:Avg_Daily_Usage_Hours::Sleep_Hours_Per_Night",
+      "hypothesis_text": "Есть ли связь между 'Avg_Daily_Usage_Hours' и 'Sleep_Hours_Per_Night'?",
+      "pair_type": "numeric_numeric",
+      "columns": {
+        "x": "Avg_Daily_Usage_Hours",
+        "y": "Sleep_Hours_Per_Night"
+      },
+      "method": "spearman",
+      "sample_size": 200,
+      "p_value": 5.611152644701496e-33,
+      "effect_size": -0.7179048447779542,
+      "effect_strength": "strong",
+      "is_significant": true,
+      "priority_score": 0.8,
+      "relevance_tags": [],
+      "caveats": [],
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_numeric:Avg_Daily_Usage_Hours::Mental_Health_Score",
+      "hypothesis_text": "Есть ли связь между 'Avg_Daily_Usage_Hours' и 'Mental_Health_Score'?",
+      "pair_type": "numeric_numeric",
+      "columns": {
+        "x": "Avg_Daily_Usage_Hours",
+        "y": "Mental_Health_Score"
+      },
+      "method": "spearman",
+      "sample_size": 200,
+      "p_value": 6.391260644121142e-29,
+      "effect_size": -0.6838818282395844,
+      "effect_strength": "strong",
+      "is_significant": true,
+      "priority_score": 0.8,
+      "relevance_tags": [],
+      "caveats": [],
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_numeric:Avg_Daily_Usage_Hours::Conflicts_Over_Social_Media",
+      "hypothesis_text": "Есть ли связь между 'Avg_Daily_Usage_Hours' и 'Conflicts_Over_Social_Media'?",
+      "pair_type": "numeric_numeric",
+      "columns": {
+        "x": "Avg_Daily_Usage_Hours",
+        "y": "Conflicts_Over_Social_Media"
+      },
+      "method": "spearman",
+      "sample_size": 200,
+      "p_value": 2.0040917490368128e-42,
+      "effect_size": 0.7814441491714411,
+      "effect_strength": "strong",
+      "is_significant": true,
+      "priority_score": 0.8,
+      "relevance_tags": [],
+      "caveats": [],
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_numeric:Avg_Daily_Usage_Hours::Addicted_Score",
+      "hypothesis_text": "Есть ли связь между 'Avg_Daily_Usage_Hours' и 'Addicted_Score'?",
+      "pair_type": "numeric_numeric",
+      "columns": {
+        "x": "Avg_Daily_Usage_Hours",
+        "y": "Addicted_Score"
+      },
+      "method": "spearman",
+      "sample_size": 200,
+      "p_value": 3.933180759884047e-50,
+      "effect_size": 0.8212120264034494,
+      "effect_strength": "strong",
+      "is_significant": true,
+      "priority_score": 0.8,
+      "relevance_tags": [],
+      "caveats": [],
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_numeric:Sleep_Hours_Per_Night::Mental_Health_Score",
+      "hypothesis_text": "Есть ли связь между 'Sleep_Hours_Per_Night' и 'Mental_Health_Score'?",
+      "pair_type": "numeric_numeric",
+      "columns": {
+        "x": "Sleep_Hours_Per_Night",
+        "y": "Mental_Health_Score"
+      },
+      "method": "spearman",
+      "sample_size": 200,
+      "p_value": 6.912819756614812e-21,
+      "effect_size": 0.5993017963263795,
+      "effect_strength": "strong",
+      "is_significant": true,
+      "priority_score": 0.8,
+      "relevance_tags": [],
+      "caveats": [],
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_numeric:Sleep_Hours_Per_Night::Conflicts_Over_Social_Media",
+      "hypothesis_text": "Есть ли связь между 'Sleep_Hours_Per_Night' и 'Conflicts_Over_Social_Media'?",
+      "pair_type": "numeric_numeric",
+      "columns": {
+        "x": "Sleep_Hours_Per_Night",
+        "y": "Conflicts_Over_Social_Media"
+      },
+      "method": "spearman",
+      "sample_size": 200,
+      "p_value": 1.0725886513174156e-29,
+      "effect_size": -0.6907629413923823,
+      "effect_strength": "strong",
+      "is_significant": true,
+      "priority_score": 0.8,
+      "relevance_tags": [],
+      "caveats": [],
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_numeric:Sleep_Hours_Per_Night::Addicted_Score",
+      "hypothesis_text": "Есть ли связь между 'Sleep_Hours_Per_Night' и 'Addicted_Score'?",
+      "pair_type": "numeric_numeric",
+      "columns": {
+        "x": "Sleep_Hours_Per_Night",
+        "y": "Addicted_Score"
+      },
+      "method": "spearman",
+      "sample_size": 200,
+      "p_value": 1.605676233959949e-33,
+      "effect_size": -0.7221121016240517,
+      "effect_strength": "strong",
+      "is_significant": true,
+      "priority_score": 0.8,
+      "relevance_tags": [],
+      "caveats": [],
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_numeric:Mental_Health_Score::Conflicts_Over_Social_Media",
+      "hypothesis_text": "Есть ли связь между 'Mental_Health_Score' и 'Conflicts_Over_Social_Media'?",
+      "pair_type": "numeric_numeric",
+      "columns": {
+        "x": "Mental_Health_Score",
+        "y": "Conflicts_Over_Social_Media"
+      },
+      "method": "spearman",
+      "sample_size": 200,
+      "p_value": 8.577532081934029e-67,
+      "effect_size": -0.882517112761621,
+      "effect_strength": "strong",
+      "is_significant": true,
+      "priority_score": 0.8,
+      "relevance_tags": [],
+      "caveats": [],
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_numeric:Mental_Health_Score::Addicted_Score",
+      "hypothesis_text": "Есть ли связь между 'Mental_Health_Score' и 'Addicted_Score'?",
+      "pair_type": "numeric_numeric",
+      "columns": {
+        "x": "Mental_Health_Score",
+        "y": "Addicted_Score"
+      },
+      "method": "spearman",
+      "sample_size": 200,
+      "p_value": 7.284005399334721e-70,
+      "effect_size": -0.8911018684012564,
+      "effect_strength": "strong",
+      "is_significant": true,
+      "priority_score": 0.8,
+      "relevance_tags": [],
+      "caveats": [],
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_numeric:Conflicts_Over_Social_Media::Addicted_Score",
+      "hypothesis_text": "Есть ли связь между 'Conflicts_Over_Social_Media' и 'Addicted_Score'?",
+      "pair_type": "numeric_numeric",
+      "columns": {
+        "x": "Conflicts_Over_Social_Media",
+        "y": "Addicted_Score"
+      },
+      "method": "spearman",
+      "sample_size": 200,
+      "p_value": 5.311861665527014e-107,
+      "effect_size": 0.9555735528560785,
+      "effect_strength": "strong",
+      "is_significant": true,
+      "priority_score": 0.8,
+      "relevance_tags": [],
+      "caveats": [],
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Student_ID::Gender",
+      "hypothesis_text": "Отличается ли 'Student_ID' между группами 'Gender'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Student_ID",
+        "y": "Gender"
+      },
+      "method": "welch_t_test",
+      "sample_size": 200,
+      "p_value": 0.9456606085462848,
+      "effect_size": 0.009651099384695133,
+      "effect_strength": "negligible",
+      "is_significant": false,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 0.06824357820823246,
+      "groups_count": 2,
+      "confidence": "low"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Student_ID::Academic_Level",
+      "hypothesis_text": "Отличается ли 'Student_ID' между группами 'Academic_Level'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Student_ID",
+        "y": "Academic_Level"
+      },
+      "method": "anova",
+      "sample_size": 200,
+      "p_value": 5.521957244237802e-05,
+      "effect_size": 0.09474169423489773,
+      "effect_strength": "negligible",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 10.308722739914769,
+      "groups_count": 3,
+      "confidence": "medium"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Student_ID::Most_Used_Platform",
+      "hypothesis_text": "Отличается ли 'Student_ID' между группами 'Most_Used_Platform'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Student_ID",
+        "y": "Most_Used_Platform"
+      },
+      "method": "anova",
+      "sample_size": 200,
+      "p_value": 5.599888187784597e-06,
+      "effect_size": 0.1516208406990401,
+      "effect_strength": "small",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 6.934268192031129,
+      "groups_count": 6,
+      "confidence": "medium"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Student_ID::Affects_Academic_Performance",
+      "hypothesis_text": "Отличается ли 'Student_ID' между группами 'Affects_Academic_Performance'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Student_ID",
+        "y": "Affects_Academic_Performance"
+      },
+      "method": "welch_t_test",
+      "sample_size": 200,
+      "p_value": 0.23674271553019466,
+      "effect_size": -0.17517702343160405,
+      "effect_strength": "small",
+      "is_significant": false,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": -1.1879708129610982,
+      "groups_count": 2,
+      "confidence": "low"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Student_ID::Relationship_Status",
+      "hypothesis_text": "Отличается ли 'Student_ID' между группами 'Relationship_Status'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Student_ID",
+        "y": "Relationship_Status"
+      },
+      "method": "anova",
+      "sample_size": 200,
+      "p_value": 1.3860060004436798e-05,
+      "effect_size": 0.10735696971969756,
+      "effect_strength": "small",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 11.846461753103721,
+      "groups_count": 3,
+      "confidence": "medium"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Age::Gender",
+      "hypothesis_text": "Отличается ли 'Age' между группами 'Gender'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Age",
+        "y": "Gender"
+      },
+      "method": "welch_t_test",
+      "sample_size": 200,
+      "p_value": 0.00120566594698396,
+      "effect_size": -0.4651314576206778,
+      "effect_strength": "moderate",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": -3.288976078267645,
+      "groups_count": 2,
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Age::Academic_Level",
+      "hypothesis_text": "Отличается ли 'Age' между группами 'Academic_Level'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Age",
+        "y": "Academic_Level"
+      },
+      "method": "anova",
+      "sample_size": 200,
+      "p_value": 4.8828644425890654e-57,
+      "effect_size": 0.7318909844855007,
+      "effect_strength": "strong",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 268.8878694865191,
+      "groups_count": 3,
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Age::Most_Used_Platform",
+      "hypothesis_text": "Отличается ли 'Age' между группами 'Most_Used_Platform'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Age",
+        "y": "Most_Used_Platform"
+      },
+      "method": "anova",
+      "sample_size": 200,
+      "p_value": 6.80580831719587e-26,
+      "effect_size": 0.4806244713679411,
+      "effect_strength": "moderate",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 35.905098451966296,
+      "groups_count": 6,
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Age::Affects_Academic_Performance",
+      "hypothesis_text": "Отличается ли 'Age' между группами 'Affects_Academic_Performance'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Age",
+        "y": "Affects_Academic_Performance"
+      },
+      "method": "welch_t_test",
+      "sample_size": 200,
+      "p_value": 7.937984856020349e-11,
+      "effect_size": 1.1124441901967832,
+      "effect_strength": "strong",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 7.114189989882502,
+      "groups_count": 2,
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Age::Relationship_Status",
+      "hypothesis_text": "Отличается ли 'Age' между группами 'Relationship_Status'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Age",
+        "y": "Relationship_Status"
+      },
+      "method": "anova",
+      "sample_size": 200,
+      "p_value": 0.0009129616185509155,
+      "effect_size": 0.06858838386934611,
+      "effect_strength": "negligible",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 7.253458829724214,
+      "groups_count": 3,
+      "confidence": "medium"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Avg_Daily_Usage_Hours::Gender",
+      "hypothesis_text": "Отличается ли 'Avg_Daily_Usage_Hours' между группами 'Gender'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Avg_Daily_Usage_Hours",
+        "y": "Gender"
+      },
+      "method": "welch_t_test",
+      "sample_size": 200,
+      "p_value": 4.9049275167586725e-05,
+      "effect_size": 0.5871607573424479,
+      "effect_strength": "strong",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 4.151853531634738,
+      "groups_count": 2,
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Avg_Daily_Usage_Hours::Academic_Level",
+      "hypothesis_text": "Отличается ли 'Avg_Daily_Usage_Hours' между группами 'Academic_Level'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Avg_Daily_Usage_Hours",
+        "y": "Academic_Level"
+      },
+      "method": "anova",
+      "sample_size": 200,
+      "p_value": 4.9783538180037e-15,
+      "effect_size": 0.28419826153485495,
+      "effect_strength": "small",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 39.10793625789205,
+      "groups_count": 3,
+      "confidence": "medium"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Avg_Daily_Usage_Hours::Most_Used_Platform",
+      "hypothesis_text": "Отличается ли 'Avg_Daily_Usage_Hours' между группами 'Most_Used_Platform'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Avg_Daily_Usage_Hours",
+        "y": "Most_Used_Platform"
+      },
+      "method": "anova",
+      "sample_size": 200,
+      "p_value": 6.410567204551205e-33,
+      "effect_size": 0.5616440044452831,
+      "effect_strength": "strong",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 49.71253408978836,
+      "groups_count": 6,
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Avg_Daily_Usage_Hours::Affects_Academic_Performance",
+      "hypothesis_text": "Отличается ли 'Avg_Daily_Usage_Hours' между группами 'Affects_Academic_Performance'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Avg_Daily_Usage_Hours",
+        "y": "Affects_Academic_Performance"
+      },
+      "method": "welch_t_test",
+      "sample_size": 200,
+      "p_value": 7.236051503242247e-24,
+      "effect_size": -2.155423487081453,
+      "effect_strength": "strong",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": -13.07833702381121,
+      "groups_count": 2,
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Avg_Daily_Usage_Hours::Relationship_Status",
+      "hypothesis_text": "Отличается ли 'Avg_Daily_Usage_Hours' между группами 'Relationship_Status'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Avg_Daily_Usage_Hours",
+        "y": "Relationship_Status"
+      },
+      "method": "anova",
+      "sample_size": 200,
+      "p_value": 0.6119648764629455,
+      "effect_size": 0.004973180296404512,
+      "effect_strength": "negligible",
+      "is_significant": false,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 0.4923065886221703,
+      "groups_count": 3,
+      "confidence": "low"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Sleep_Hours_Per_Night::Gender",
+      "hypothesis_text": "Отличается ли 'Sleep_Hours_Per_Night' между группами 'Gender'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Sleep_Hours_Per_Night",
+        "y": "Gender"
+      },
+      "method": "welch_t_test",
+      "sample_size": 200,
+      "p_value": 0.00718938354676531,
+      "effect_size": -0.3841365903945202,
+      "effect_strength": "moderate",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": -2.716255879698444,
+      "groups_count": 2,
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Sleep_Hours_Per_Night::Academic_Level",
+      "hypothesis_text": "Отличается ли 'Sleep_Hours_Per_Night' между группами 'Academic_Level'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Sleep_Hours_Per_Night",
+        "y": "Academic_Level"
+      },
+      "method": "anova",
+      "sample_size": 200,
+      "p_value": 2.586300042684689e-12,
+      "effect_size": 0.23728511442890513,
+      "effect_strength": "small",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 30.643932894723253,
+      "groups_count": 3,
+      "confidence": "medium"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Sleep_Hours_Per_Night::Most_Used_Platform",
+      "hypothesis_text": "Отличается ли 'Sleep_Hours_Per_Night' между группами 'Most_Used_Platform'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Sleep_Hours_Per_Night",
+        "y": "Most_Used_Platform"
+      },
+      "method": "anova",
+      "sample_size": 200,
+      "p_value": 5.496795698186616e-13,
+      "effect_size": 0.2885456855508289,
+      "effect_strength": "small",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 15.736179220502867,
+      "groups_count": 6,
+      "confidence": "medium"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Sleep_Hours_Per_Night::Affects_Academic_Performance",
+      "hypothesis_text": "Отличается ли 'Sleep_Hours_Per_Night' между группами 'Affects_Academic_Performance'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Sleep_Hours_Per_Night",
+        "y": "Affects_Academic_Performance"
+      },
+      "method": "welch_t_test",
+      "sample_size": 200,
+      "p_value": 7.130095862226299e-39,
+      "effect_size": 2.351244739215202,
+      "effect_strength": "strong",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 16.949840804704742,
+      "groups_count": 2,
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Sleep_Hours_Per_Night::Relationship_Status",
+      "hypothesis_text": "Отличается ли 'Sleep_Hours_Per_Night' между группами 'Relationship_Status'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Sleep_Hours_Per_Night",
+        "y": "Relationship_Status"
+      },
+      "method": "anova",
+      "sample_size": 200,
+      "p_value": 0.0075383787353377986,
+      "effect_size": 0.04841076062633503,
+      "effect_strength": "negligible",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 5.011048595749775,
+      "groups_count": 3,
+      "confidence": "medium"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Mental_Health_Score::Gender",
+      "hypothesis_text": "Отличается ли 'Mental_Health_Score' между группами 'Gender'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Mental_Health_Score",
+        "y": "Gender"
+      },
+      "method": "welch_t_test",
+      "sample_size": 200,
+      "p_value": 0.021201287007657846,
+      "effect_size": -0.32851166039006224,
+      "effect_strength": "moderate",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": -2.322928227606652,
+      "groups_count": 2,
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Mental_Health_Score::Academic_Level",
+      "hypothesis_text": "Отличается ли 'Mental_Health_Score' между группами 'Academic_Level'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Mental_Health_Score",
+        "y": "Academic_Level"
+      },
+      "method": "anova",
+      "sample_size": 200,
+      "p_value": 8.284501038494079e-13,
+      "effect_size": 0.2460495484470683,
+      "effect_strength": "small",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 32.145190008331376,
+      "groups_count": 3,
+      "confidence": "medium"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Mental_Health_Score::Most_Used_Platform",
+      "hypothesis_text": "Отличается ли 'Mental_Health_Score' между группами 'Most_Used_Platform'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Mental_Health_Score",
+        "y": "Most_Used_Platform"
+      },
+      "method": "anova",
+      "sample_size": 200,
+      "p_value": 1.9475284394552306e-26,
+      "effect_size": 0.48740626914619495,
+      "effect_strength": "moderate",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 36.89347353385015,
+      "groups_count": 6,
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Mental_Health_Score::Affects_Academic_Performance",
+      "hypothesis_text": "Отличается ли 'Mental_Health_Score' между группами 'Affects_Academic_Performance'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Mental_Health_Score",
+        "y": "Affects_Academic_Performance"
+      },
+      "method": "welch_t_test",
+      "sample_size": 200,
+      "p_value": 3.4316666406515744e-56,
+      "effect_size": 3.684261516323967,
+      "effect_strength": "strong",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 25.197716123729233,
+      "groups_count": 2,
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Mental_Health_Score::Relationship_Status",
+      "hypothesis_text": "Отличается ли 'Mental_Health_Score' между группами 'Relationship_Status'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Mental_Health_Score",
+        "y": "Relationship_Status"
+      },
+      "method": "anova",
+      "sample_size": 200,
+      "p_value": 0.3267716803199929,
+      "effect_size": 0.011291037062558447,
+      "effect_strength": "negligible",
+      "is_significant": false,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 1.124868077819152,
+      "groups_count": 3,
+      "confidence": "low"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Conflicts_Over_Social_Media::Gender",
+      "hypothesis_text": "Отличается ли 'Conflicts_Over_Social_Media' между группами 'Gender'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Conflicts_Over_Social_Media",
+        "y": "Gender"
+      },
+      "method": "welch_t_test",
+      "sample_size": 200,
+      "p_value": 0.0010866743548476655,
+      "effect_size": 0.46912498339404207,
+      "effect_strength": "moderate",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 3.3172145698195363,
+      "groups_count": 2,
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Conflicts_Over_Social_Media::Academic_Level",
+      "hypothesis_text": "Отличается ли 'Conflicts_Over_Social_Media' между группами 'Academic_Level'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Conflicts_Over_Social_Media",
+        "y": "Academic_Level"
+      },
+      "method": "anova",
+      "sample_size": 200,
+      "p_value": 2.139597350070665e-11,
+      "effect_size": 0.2207469729663219,
+      "effect_strength": "small",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 27.90310217972754,
+      "groups_count": 3,
+      "confidence": "medium"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Conflicts_Over_Social_Media::Most_Used_Platform",
+      "hypothesis_text": "Отличается ли 'Conflicts_Over_Social_Media' между группами 'Most_Used_Platform'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Conflicts_Over_Social_Media",
+        "y": "Most_Used_Platform"
+      },
+      "method": "anova",
+      "sample_size": 200,
+      "p_value": 1.355305772570701e-31,
+      "effect_size": 0.5474187311145352,
+      "effect_strength": "strong",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 46.93045918482136,
+      "groups_count": 6,
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Conflicts_Over_Social_Media::Affects_Academic_Performance",
+      "hypothesis_text": "Отличается ли 'Conflicts_Over_Social_Media' между группами 'Affects_Academic_Performance'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Conflicts_Over_Social_Media",
+        "y": "Affects_Academic_Performance"
+      },
+      "method": "welch_t_test",
+      "sample_size": 200,
+      "p_value": 3.2712087493837357e-48,
+      "effect_size": -3.340017845282518,
+      "effect_strength": "strong",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": -22.310985542978425,
+      "groups_count": 2,
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Conflicts_Over_Social_Media::Relationship_Status",
+      "hypothesis_text": "Отличается ли 'Conflicts_Over_Social_Media' между группами 'Relationship_Status'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Conflicts_Over_Social_Media",
+        "y": "Relationship_Status"
+      },
+      "method": "anova",
+      "sample_size": 200,
+      "p_value": 0.3375280569201718,
+      "effect_size": 0.01096589473200542,
+      "effect_strength": "negligible",
+      "is_significant": false,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 1.092116667513556,
+      "groups_count": 3,
+      "confidence": "low"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Addicted_Score::Gender",
+      "hypothesis_text": "Отличается ли 'Addicted_Score' между группами 'Gender'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Addicted_Score",
+        "y": "Gender"
+      },
+      "method": "welch_t_test",
+      "sample_size": 200,
+      "p_value": 0.0014038206811042278,
+      "effect_size": 0.4581679061025299,
+      "effect_strength": "moderate",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 3.239736333271402,
+      "groups_count": 2,
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Addicted_Score::Academic_Level",
+      "hypothesis_text": "Отличается ли 'Addicted_Score' между группами 'Academic_Level'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Addicted_Score",
+        "y": "Academic_Level"
+      },
+      "method": "anova",
+      "sample_size": 200,
+      "p_value": 3.1955097042462633e-13,
+      "effect_size": 0.25330620993568775,
+      "effect_strength": "small",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 33.414850921039886,
+      "groups_count": 3,
+      "confidence": "medium"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Addicted_Score::Most_Used_Platform",
+      "hypothesis_text": "Отличается ли 'Addicted_Score' между группами 'Most_Used_Platform'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Addicted_Score",
+        "y": "Most_Used_Platform"
+      },
+      "method": "anova",
+      "sample_size": 200,
+      "p_value": 1.0050172098904592e-32,
+      "effect_size": 0.5595767075384858,
+      "effect_strength": "strong",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 49.297066308977016,
+      "groups_count": 6,
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Addicted_Score::Affects_Academic_Performance",
+      "hypothesis_text": "Отличается ли 'Addicted_Score' между группами 'Affects_Academic_Performance'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Addicted_Score",
+        "y": "Affects_Academic_Performance"
+      },
+      "method": "welch_t_test",
+      "sample_size": 200,
+      "p_value": 2.473857478903169e-48,
+      "effect_size": -3.9211253540123536,
+      "effect_strength": "strong",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": -24.65661420858011,
+      "groups_count": 2,
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "numeric_categorical:Addicted_Score::Relationship_Status",
+      "hypothesis_text": "Отличается ли 'Addicted_Score' между группами 'Relationship_Status'?",
+      "pair_type": "numeric_categorical",
+      "columns": {
+        "x": "Addicted_Score",
+        "y": "Relationship_Status"
+      },
+      "method": "anova",
+      "sample_size": 200,
+      "p_value": 0.17467160601995688,
+      "effect_size": 0.017558214980895395,
+      "effect_strength": "negligible",
+      "is_significant": false,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 1.7603935439132048,
+      "groups_count": 3,
+      "confidence": "low"
+    },
+    {
+      "hypothesis_id": "categorical_categorical:Gender::Academic_Level",
+      "hypothesis_text": "Связаны ли категориальные ответы 'Gender' и 'Academic_Level'?",
+      "pair_type": "categorical_categorical",
+      "columns": {
+        "x": "Gender",
+        "y": "Academic_Level"
+      },
+      "method": "chi_square",
+      "sample_size": 200,
+      "p_value": 0.0003223678247101635,
+      "effect_size": 0.2835457168006276,
+      "effect_strength": "small",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 16.079634703196348,
+      "table_shape": [
+        2,
+        3
+      ],
+      "confidence": "medium"
+    },
+    {
+      "hypothesis_id": "categorical_categorical:Gender::Most_Used_Platform",
+      "hypothesis_text": "Связаны ли категориальные ответы 'Gender' и 'Most_Used_Platform'?",
+      "pair_type": "categorical_categorical",
+      "columns": {
+        "x": "Gender",
+        "y": "Most_Used_Platform"
+      },
+      "method": "chi_square",
+      "sample_size": 200,
+      "p_value": 4.650655751502179e-09,
+      "effect_size": 0.5001167715400161,
+      "effect_strength": "strong",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 50.02335703512174,
+      "table_shape": [
+        2,
+        7
+      ],
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "categorical_categorical:Gender::Affects_Academic_Performance",
+      "hypothesis_text": "Связаны ли категориальные ответы 'Gender' и 'Affects_Academic_Performance'?",
+      "pair_type": "categorical_categorical",
+      "columns": {
+        "x": "Gender",
+        "y": "Affects_Academic_Performance"
+      },
+      "method": "chi_square",
+      "sample_size": 200,
+      "p_value": 0.001232378079046461,
+      "effect_size": 0.22848589243483516,
+      "effect_strength": "small",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 10.441160608348614,
+      "table_shape": [
+        2,
+        2
+      ],
+      "confidence": "medium"
+    },
+    {
+      "hypothesis_id": "categorical_categorical:Gender::Relationship_Status",
+      "hypothesis_text": "Связаны ли категориальные ответы 'Gender' и 'Relationship_Status'?",
+      "pair_type": "categorical_categorical",
+      "columns": {
+        "x": "Gender",
+        "y": "Relationship_Status"
+      },
+      "method": "chi_square",
+      "sample_size": 200,
+      "p_value": 0.6927781544125913,
+      "effect_size": 0.060584276387975006,
+      "effect_strength": "negligible",
+      "is_significant": false,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 0.7340909090909091,
+      "table_shape": [
+        2,
+        3
+      ],
+      "confidence": "low"
+    },
+    {
+      "hypothesis_id": "categorical_categorical:Academic_Level::Most_Used_Platform",
+      "hypothesis_text": "Связаны ли категориальные ответы 'Academic_Level' и 'Most_Used_Platform'?",
+      "pair_type": "categorical_categorical",
+      "columns": {
+        "x": "Academic_Level",
+        "y": "Most_Used_Platform"
+      },
+      "method": "chi_square",
+      "sample_size": 200,
+      "p_value": 1.989431722745188e-12,
+      "effect_size": 0.4518279473852495,
+      "effect_strength": "moderate",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 81.65939761534712,
+      "table_shape": [
+        3,
+        7
+      ],
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "categorical_categorical:Academic_Level::Affects_Academic_Performance",
+      "hypothesis_text": "Связаны ли категориальные ответы 'Academic_Level' и 'Affects_Academic_Performance'?",
+      "pair_type": "categorical_categorical",
+      "columns": {
+        "x": "Academic_Level",
+        "y": "Affects_Academic_Performance"
+      },
+      "method": "chi_square",
+      "sample_size": 200,
+      "p_value": 1.4056756230499546e-07,
+      "effect_size": 0.39720998971898464,
+      "effect_strength": "moderate",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 31.55515518651118,
+      "table_shape": [
+        3,
+        2
+      ],
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "categorical_categorical:Academic_Level::Relationship_Status",
+      "hypothesis_text": "Связаны ли категориальные ответы 'Academic_Level' и 'Relationship_Status'?",
+      "pair_type": "categorical_categorical",
+      "columns": {
+        "x": "Academic_Level",
+        "y": "Relationship_Status"
+      },
+      "method": "chi_square",
+      "sample_size": 200,
+      "p_value": 1.2227361093634754e-06,
+      "effect_size": 0.2870122154728525,
+      "effect_strength": "small",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 32.95040473225404,
+      "table_shape": [
+        3,
+        3
+      ],
+      "confidence": "medium"
+    },
+    {
+      "hypothesis_id": "categorical_categorical:Most_Used_Platform::Affects_Academic_Performance",
+      "hypothesis_text": "Связаны ли категориальные ответы 'Most_Used_Platform' и 'Affects_Academic_Performance'?",
+      "pair_type": "categorical_categorical",
+      "columns": {
+        "x": "Most_Used_Platform",
+        "y": "Affects_Academic_Performance"
+      },
+      "method": "chi_square",
+      "sample_size": 200,
+      "p_value": 9.770868187740594e-20,
+      "effect_size": 0.7140118132766924,
+      "effect_strength": "strong",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 101.96257389973405,
+      "table_shape": [
+        7,
+        2
+      ],
+      "confidence": "high"
+    },
+    {
+      "hypothesis_id": "categorical_categorical:Most_Used_Platform::Relationship_Status",
+      "hypothesis_text": "Связаны ли категориальные ответы 'Most_Used_Platform' и 'Relationship_Status'?",
+      "pair_type": "categorical_categorical",
+      "columns": {
+        "x": "Most_Used_Platform",
+        "y": "Relationship_Status"
+      },
+      "method": "chi_square",
+      "sample_size": 200,
+      "p_value": 0.010733701594210311,
+      "effect_size": 0.2549512397876353,
+      "effect_strength": "small",
+      "is_significant": true,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 26.000053867700924,
+      "table_shape": [
+        7,
+        3
+      ],
+      "confidence": "medium"
+    },
+    {
+      "hypothesis_id": "categorical_categorical:Affects_Academic_Performance::Relationship_Status",
+      "hypothesis_text": "Связаны ли категориальные ответы 'Affects_Academic_Performance' и 'Relationship_Status'?",
+      "pair_type": "categorical_categorical",
+      "columns": {
+        "x": "Affects_Academic_Performance",
+        "y": "Relationship_Status"
+      },
+      "method": "chi_square",
+      "sample_size": 200,
+      "p_value": 0.32189029708266576,
+      "effect_size": 0.10646804608784693,
+      "effect_strength": "small",
+      "is_significant": false,
+      "priority_score": 0.7,
+      "relevance_tags": [],
+      "caveats": [],
+      "test_statistic": 2.26708896755278,
+      "table_shape": [
+        2,
+        3
+      ],
+      "confidence": "low"
+    }
+  ],
+  "text_insights": {
+    "columns_analyzed": 0,
+    "themes_total": 0,
+    "processed_columns": [],
+    "notes": [
+      "GigaChat API key is not configured; text analysis skipped."
+    ]
+  },
+  "conclusions": {
+    "summary": {
+      "tested_hypotheses_total": 66,
+      "significant_hypotheses_total": 54,
+      "text_columns_analyzed": 0,
+      "themes_total": 0
+    },
+    "confidence_distribution": {
+      "high": 37,
+      "medium": 17,
+      "low": 12
+    },
+    "key_findings": [
+      {
+        "hypothesis_id": "numeric_categorical:Addicted_Score::Affects_Academic_Performance",
+        "interpretation": "Обнаружена статистически значимая связь между 'Addicted_Score' и 'Affects_Academic_Performance' (метод: welch_t_test, p=0.0000, эффект=-3.921).",
+        "confidence": "high",
+        "effect_strength": "strong",
+        "risk_flags": []
+      },
+      {
+        "hypothesis_id": "numeric_categorical:Mental_Health_Score::Affects_Academic_Performance",
+        "interpretation": "Обнаружена статистически значимая связь между 'Mental_Health_Score' и 'Affects_Academic_Performance' (метод: welch_t_test, p=0.0000, эффект=3.684).",
+        "confidence": "high",
+        "effect_strength": "strong",
+        "risk_flags": []
+      },
+      {
+        "hypothesis_id": "numeric_categorical:Conflicts_Over_Social_Media::Affects_Academic_Performance",
+        "interpretation": "Обнаружена статистически значимая связь между 'Conflicts_Over_Social_Media' и 'Affects_Academic_Performance' (метод: welch_t_test, p=0.0000, эффект=-3.340).",
+        "confidence": "high",
+        "effect_strength": "strong",
+        "risk_flags": []
+      },
+      {
+        "hypothesis_id": "numeric_categorical:Sleep_Hours_Per_Night::Affects_Academic_Performance",
+        "interpretation": "Обнаружена статистически значимая связь между 'Sleep_Hours_Per_Night' и 'Affects_Academic_Performance' (метод: welch_t_test, p=0.0000, эффект=2.351).",
+        "confidence": "high",
+        "effect_strength": "strong",
+        "risk_flags": []
+      },
+      {
+        "hypothesis_id": "numeric_categorical:Avg_Daily_Usage_Hours::Affects_Academic_Performance",
+        "interpretation": "Обнаружена статистически значимая связь между 'Avg_Daily_Usage_Hours' и 'Affects_Academic_Performance' (метод: welch_t_test, p=0.0000, эффект=-2.155).",
+        "confidence": "high",
+        "effect_strength": "strong",
+        "risk_flags": []
+      },
+      {
+        "hypothesis_id": "numeric_categorical:Age::Affects_Academic_Performance",
+        "interpretation": "Обнаружена статистически значимая связь между 'Age' и 'Affects_Academic_Performance' (метод: welch_t_test, p=0.0000, эффект=1.112).",
+        "confidence": "high",
+        "effect_strength": "strong",
+        "risk_flags": []
+      },
+      {
+        "hypothesis_id": "numeric_numeric:Conflicts_Over_Social_Media::Addicted_Score",
+        "interpretation": "Обнаружена статистически значимая связь между 'Conflicts_Over_Social_Media' и 'Addicted_Score' (метод: spearman, p=0.0000, эффект=0.956).",
+        "confidence": "high",
+        "effect_strength": "strong",
+        "risk_flags": []
+      },
+      {
+        "hypothesis_id": "numeric_numeric:Mental_Health_Score::Addicted_Score",
+        "interpretation": "Обнаружена статистически значимая связь между 'Mental_Health_Score' и 'Addicted_Score' (метод: spearman, p=0.0000, эффект=-0.891).",
+        "confidence": "high",
+        "effect_strength": "strong",
+        "risk_flags": []
+      },
+      {
+        "hypothesis_id": "numeric_numeric:Mental_Health_Score::Conflicts_Over_Social_Media",
+        "interpretation": "Обнаружена статистически значимая связь между 'Mental_Health_Score' и 'Conflicts_Over_Social_Media' (метод: spearman, p=0.0000, эффект=-0.883).",
+        "confidence": "high",
+        "effect_strength": "strong",
+        "risk_flags": []
+      },
+      {
+        "hypothesis_id": "numeric_numeric:Avg_Daily_Usage_Hours::Addicted_Score",
+        "interpretation": "Обнаружена статистически значимая связь между 'Avg_Daily_Usage_Hours' и 'Addicted_Score' (метод: spearman, p=0.0000, эффект=0.821).",
+        "confidence": "high",
+        "effect_strength": "strong",
+        "risk_flags": []
+      },
+      {
+        "hypothesis_id": "numeric_numeric:Avg_Daily_Usage_Hours::Conflicts_Over_Social_Media",
+        "interpretation": "Обнаружена статистически значимая связь между 'Avg_Daily_Usage_Hours' и 'Conflicts_Over_Social_Media' (метод: spearman, p=0.0000, эффект=0.781).",
+        "confidence": "high",
+        "effect_strength": "strong",
+        "risk_flags": []
+      },
+      {
+        "hypothesis_id": "numeric_categorical:Age::Academic_Level",
+        "interpretation": "Обнаружена статистически значимая связь между 'Age' и 'Academic_Level' (метод: anova, p=0.0000, эффект=0.732).",
+        "confidence": "high",
+        "effect_strength": "strong",
+        "risk_flags": []
+      }
+    ],
+    "text_findings": [],
+    "risk_flags": [
+      {
+        "severity": "low",
+        "risk": "no_major_risks_detected",
+        "details": "No major data-quality risk flags."
+      }
+    ],
+    "final_conclusion": "Найдено 54 значимых количественных паттернов и 0 качественных текстовых наблюдений; результаты можно использовать как основу для практических управленческих гипотез."
+  }
+}
