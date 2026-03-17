@@ -34,11 +34,30 @@ def _parse_bool(value: str | None, default: bool = True) -> bool:
     return default
 
 
+def _default_data_path() -> str:
+    env_data = os.getenv("SURVEY_DATA_PATH", "").strip()
+    if env_data:
+        return env_data
+    sample_path = Path("sample_run") / "Students Social Media Addiction.csv"
+    if sample_path.exists():
+        return str(sample_path)
+    return ""
+
+
 def parse_args() -> argparse.Namespace:
     default_key = os.getenv("GIGACHAT_API_KEY", "").strip() or _load_key_from_dotenv(Path(".env"))
     default_ssl = _parse_bool(os.getenv("GIGACHAT_VERIFY_SSL"), default=True)
+    default_data = _default_data_path()
     parser = argparse.ArgumentParser(description="Survey Trust Analyzer CLI")
-    parser.add_argument("--data", required=True, help="Path to input CSV/XLSX dataset.")
+    parser.add_argument(
+        "--data",
+        required=False,
+        default=default_data,
+        help=(
+            "Path to input CSV/XLSX dataset. "
+            "Defaults to SURVEY_DATA_PATH or sample_run/Students Social Media Addiction.csv if available."
+        ),
+    )
     parser.add_argument(
         "--report-path",
         default="output/report.md",
@@ -82,6 +101,10 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
+    if not args.data:
+        raise ValueError(
+            "No dataset provided. Pass --data, set SURVEY_DATA_PATH, or add sample_run/Students Social Media Addiction.csv."
+        )
     data_path = Path(args.data)
     if not data_path.exists():
         raise FileNotFoundError(f"Input dataset does not exist: {data_path}")
